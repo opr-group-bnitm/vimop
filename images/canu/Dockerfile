@@ -1,5 +1,9 @@
-# Use Miniconda as the base image
-FROM continuumio/miniconda3
+FROM condaforge/miniforge3:26.9.4-2@sha256:3a0d9b6b5d8b9059aca9b82ee7660b5f558b71fe764b94dea294549e88287bcf AS miniforge
+
+# Debian 12 base: canu 2.2 aborts under Docker with newer glibc (marbl/canu#2373)
+FROM debian:bookworm-20261123-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+COPY --from=miniforge /opt/conda /opt/conda
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8 PATH=/opt/conda/bin:$PATH
 
 # Set environment variables to avoid prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
@@ -18,6 +22,7 @@ RUN apt-get update && \
     libssl-dev \
     default-jdk \
     git \
+    procps \
     && rm -rf /var/lib/apt/lists/*
 
 # Set Canu version

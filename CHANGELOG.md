@@ -1,5 +1,5 @@
 # Changelog
-## [1.0.7]
+## [1.0.7] - 2026-12-04
 ### Added
 - conda profile: 1 h timeout for creating the conda environments to avoid hanging on slow connections
 

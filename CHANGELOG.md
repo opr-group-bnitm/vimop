@@ -6,7 +6,9 @@
 ### Changed
 - code updated for the strict syntax parser of Nextflow 26 (default since 26.04); older Nextflow versions still work (checked with 24.10)
 - ingress helpers that start processes are now sub-workflows
-- container images are set in one place (`params.images`), with the same images and versions as before
+- container images are set in one place (`params.images`)
+- Docker images are built on `condaforge/miniforge3:26.9.4-2` (Ubuntu 24.04, conda-forge as the default channel) instead of the untagged `continuumio/miniconda3`, whose Debian 13 base can't load the PyTorch version medaka needs; the canu image uses Debian 12 with Miniforge's conda, because canu 2.2 aborts under Docker with the newer glibc of Ubuntu 24.04
+- new Docker image versions: canu 1.0.2, centrifuge 1.0.3, general 1.0.5, ingress 1.0.1, medaka 1.0.4, report 1.0.1, structural_variants 1.0.1 (same tool versions, newer dependencies)
 - conda environments no longer list the `defaults` channel; channels are ordered conda-forge, bioconda, nanoporetech, and the centrifuge environment now includes conda-forge
 - process directive syntax (`memory` in `classify_contigs`)
 
